@@ -1,0 +1,19 @@
+.ajax-pods-item-list-search-box {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.ajax-pods-item-list-pagination-ul {
+	display: flex;
+	gap: 1rem;
+	padding: 0.5rem 0;
+	list-style: none;
+}
+
+.ajax-pods-item-list-pagination-li:hover {
+	cursor: pointer;
+}
+
+.ajax-pods-item-list-pagination-li-active {
+	font-weight: bold;
+}
