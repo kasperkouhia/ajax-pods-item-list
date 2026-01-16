@@ -1,6 +1,5 @@
 {
 	"name": "ajax-pods-item-list",
-	"version": "0.5.0",
 	"description": "Adds a block for listing Pods items using AJAX.",
 	"author": "Kasper Kouhia",
 	"main": "build/index.js",

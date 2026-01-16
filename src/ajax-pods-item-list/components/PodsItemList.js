@@ -11,16 +11,12 @@ export default function PodsItemList({
 	customTemplate,
 	postsPerPage,
 }) {
-	// Page number is 1 by default
 	const [page, setPage] = useState(1);
 	const [search, setSearch] = useState("");
 	const [posts, setPosts] = useState([]);
-	// Total page count is 1 by default
-	// Pagination will only be rendered on a page count greater than 1
 	const [totalPages, setTotalPages] = useState(1);
 	const [loading, setLoading] = useState(true);
 
-	// Fetch templated Pods items
 	useEffect(() => {
 		setLoading(true);
 
@@ -31,7 +27,6 @@ export default function PodsItemList({
 
 		apiFetch({ path: `${base}?${parameters}`, signal })
 			.then((response) => {
-				// Ensure response is in the correct format
 				if (
 					!response ||
 					typeof response !== "object" ||
@@ -44,13 +39,9 @@ export default function PodsItemList({
 				}
 
 				setPosts(response.items);
-
-				// If the response returns a 0, set value to 1
-				// Done to make things a little easier for Pagination
 				setTotalPages(response.totalPages || 1);
 			})
 			.catch((error) => {
-				// Ignore aborts
 				if (error?.name === "AbortError") return;
 
 				console.error("Error fetching templated items:", error);
@@ -61,7 +52,6 @@ export default function PodsItemList({
 				setLoading(false);
 			});
 
-		// Abort request on unmount
 		return () => controller.abort();
 	}, [page, search, postType, template, customTemplate, postsPerPage]);
 

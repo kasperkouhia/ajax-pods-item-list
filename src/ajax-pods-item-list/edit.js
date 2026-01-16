@@ -16,7 +16,6 @@ export default function Edit({ attributes, setAttributes }) {
 	const [postTypes, setPostTypes] = useState([]);
 	const [templates, setTemplates] = useState([]);
 
-	// Fetch Pod types
 	useEffect(() => {
 		const controller = new AbortController();
 		const { signal } = controller;
@@ -33,7 +32,6 @@ export default function Edit({ attributes, setAttributes }) {
 				setPostTypes(formattedResponse);
 			})
 			.catch((error) => {
-				// Ignore aborts
 				if (error?.name === "AbortError") return;
 
 				console.error("Error fetching Pods:", error);
@@ -41,11 +39,9 @@ export default function Edit({ attributes, setAttributes }) {
 				setPostTypes([]);
 			});
 
-		// Abort request on unmount
 		return () => controller.abort();
 	}, []);
 
-	// Fetch Pods Templates
 	useEffect(() => {
 		const controller = new AbortController();
 		const { signal } = controller;

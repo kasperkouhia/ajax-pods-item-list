@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		let parsedAttributes;
 
-		// JSON.parse() will throw an error if it receives incorrectly formatted JSON
 		try {
 			parsedAttributes = JSON.parse(blockAttributes.textContent);
 		} catch (error) {

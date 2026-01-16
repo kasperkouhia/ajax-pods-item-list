@@ -11,7 +11,6 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-// Callback for fetching post-type Pods' definitions
 function ajax_pods_item_list_get_pods() {
 	if ( ! function_exists( 'pods_api' ) ) return new WP_Error( 'missing_function', 'Required function pods_api() not found.', [ 'status' => 500 ] );
 
@@ -31,7 +30,6 @@ function ajax_pods_item_list_get_pods() {
 	return rest_ensure_response( array_values( $response ) );
 }
 
-// Callback for fetching Pods Templates
 function ajax_pods_item_list_get_templates() {
 	$query = new WP_Query( [
 		'post_type' => '_pods_template',
@@ -55,7 +53,6 @@ function ajax_pods_item_list_get_templates() {
 	return rest_ensure_response( $response );
 }
 
-// Callback for fetching templated Pods items
 function ajax_pods_item_list_get_templated_items( WP_REST_Request $request ) {
 	if ( ! function_exists( 'pods' ) ) return new WP_Error( 'missing_function', 'Required function pods() not found.', [ 'status' => 500 ] );
 
@@ -76,14 +73,12 @@ function ajax_pods_item_list_get_templated_items( WP_REST_Request $request ) {
 
 	if ( ! $pod ) return new WP_Error( 'invalid_pod', 'Pod not found.', [ 'status' => 404 ] );
 
-	// Arguments used in find() to get Pods items
 	$arguments = [
 		'limit' => $limit,
 		'page' => $page,
 		'orderby' => 't.post_date DESC'
 	];
 
-	// Add an additional where argument if a search string is included in the request
 	if ( ! empty( $search ) ) {
 		$like = '%' . $wpdb->esc_like( $search ) . '%';
 		$arguments['where'] = $wpdb->prepare( "t.post_title LIKE %s", $like );
@@ -99,7 +94,6 @@ function ajax_pods_item_list_get_templated_items( WP_REST_Request $request ) {
 		// ID reset required for proper template() output
 		$items->id = $items->id();
 
-		// Custom template takes priority over a saved template
 		if ( ! empty($custom_template) ) {
 			$template_output = $items->template( null, $custom_template );
 		} else {
@@ -122,7 +116,6 @@ function ajax_pods_item_list_get_templated_items( WP_REST_Request $request ) {
 	] );
 }
 
-// Used for registering/initializing the plugin's REST API routes
 function ajax_pods_item_list_rest_api_init() {
 	$route_namespace = 'ajax-pods-item-list/v1';
 
@@ -147,7 +140,6 @@ function ajax_pods_item_list_rest_api_init() {
 
 add_action( 'rest_api_init', 'ajax_pods_item_list_rest_api_init' );
 
-// Used for registering/initializing the plugin's block(s)
 function ajax_pods_item_list_block_init() {
 	if ( function_exists( 'wp_register_block_types_from_metadata_collection' ) ) {
 		wp_register_block_types_from_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
